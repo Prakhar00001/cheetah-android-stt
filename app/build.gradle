@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+def localProperties = new java.util.Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+def picovoiceAccessKey = localProperties.getProperty("PICOVOICE_ACCESS_KEY", "")
+
+android {
+    namespace 'com.example.cheetahstt'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.example.cheetahstt"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "PICOVOICE_ACCESS_KEY", "\"${picovoiceAccessKey}\""
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    buildFeatures {
+        buildConfig true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'ai.picovoice:cheetah-android:4.3.1'
+    implementation 'ai.picovoice:android-voice-processor:1.0.2'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+}
